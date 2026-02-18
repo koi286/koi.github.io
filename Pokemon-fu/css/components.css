@@ -1,0 +1,319 @@
+/* コンポーネントスタイル */
+
+/* Hello World画面 */
+.hello-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+}
+
+.hello-container {
+  text-align: center;
+  background: white;
+  padding: 3rem 4rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.8s ease-in;
+}
+
+.hello-title {
+  font-size: 3.5rem;
+  color: #667eea;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hello-text {
+  font-size: 1.2rem;
+  color: #666;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .hello-container {
+    padding: 2rem 2rem;
+    margin: 1rem;
+  }
+
+  .hello-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* モンスター選択画面 */
+.select-screen {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.select-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.select-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.select-subtitle {
+  font-size: 1.5rem;
+  color: white;
+  font-weight: 600;
+}
+
+/* モンスターカード */
+.monster-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.monster-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.monster-icon-container {
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.monster-icon {
+  width: 5rem;
+  height: 5rem;
+  color: white;
+}
+
+.monster-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.monster-type {
+  text-align: center;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.monster-stats {
+  background: #f3f4f6;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.monster-stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.monster-stat-row:last-child {
+  margin-bottom: 0;
+}
+
+/* バトル画面 */
+.battle-screen {
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.battle-container {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* モンスターステータス */
+.monster-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.monster-status.right {
+  justify-content: flex-end;
+}
+
+.monster-status-icon {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.monster-status-icon svg {
+  width: 6rem;
+  height: 6rem;
+  color: white;
+}
+
+.monster-status-info {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  margin-left: 1rem;
+}
+
+.monster-status.right .monster-status-info {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+.monster-status-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.monster-hp-container {
+  width: 12rem;
+}
+
+.monster-hp-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.monster-hp-bar-container {
+  width: 100%;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  height: 1rem;
+  overflow: hidden;
+}
+
+.monster-hp-bar {
+  background: #22c55e;
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 9999px;
+}
+
+/* バトルログ */
+.battle-log {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.battle-log-content {
+  height: 8rem;
+  overflow-y: auto;
+}
+
+.battle-log-message {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+/* コマンドエリア */
+.command-area {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+}
+
+.command-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.move-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.move-button {
+  color: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.move-button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.move-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.move-damage {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.reset-button {
+  color: white;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-button:hover {
+  transform: scale(1.05);
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .select-title {
+    font-size: 2rem;
+  }
+  
+  .select-subtitle {
+    font-size: 1.25rem;
+  }
+  
+  .monster-status-icon {
+    width: 6rem;
+    height: 6rem;
+  }
+  
+  .monster-status-icon svg {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  
+  .move-buttons {
+    grid-template-columns: 1fr;
+  }
+}

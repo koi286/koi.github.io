@@ -1,0 +1,226 @@
+/* マップ画面のスタイル */
+
+.map-screen {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #87ceeb 0%, #98fb98 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-container {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.map-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  background: #666;
+  padding: 2px;
+  border-radius: 0.5rem;
+}
+
+.map-tile {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: transform 0.1s;
+}
+
+.map-tile.grass {
+  background: #90ee90;
+  border: 1px solid #7ccd7c;
+}
+
+.map-tile.wall {
+  background: #8b7355;
+  border: 1px solid #6b5b3d;
+}
+
+.map-tile.player {
+  background: #ff6b6b;
+  border: 2px solid #ff4757;
+  position: relative;
+  z-index: 10;
+}
+
+.map-tile.player::after {
+  content: '👤';
+  font-size: 1.2rem;
+}
+
+.map-controls {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.map-controls-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.map-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.map-button {
+  padding: 0.75rem;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 700;
+}
+
+.map-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.map-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-button.up {
+  grid-column: 2;
+}
+
+.map-button.down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.map-button.left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.map-button.right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.map-stats {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.map-stats-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.map-stats-info {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+/* ゲームクリア画面 */
+.clear-screen {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.clear-container {
+  background: white;
+  border-radius: 2rem;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.8s ease-in;
+}
+
+.clear-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 1rem;
+}
+
+.clear-message {
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.clear-button {
+  background: linear-gradient(to right, #22c55e, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.clear-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .map-grid {
+    grid-template-columns: repeat(15, 0.8fr);
+    gap: 1px;
+  }
+  
+  .map-tile {
+    font-size: 0.5rem;
+  }
+  
+  .map-tile.player::after {
+    font-size: 0.8rem;
+  }
+  
+  .clear-title {
+    font-size: 2rem;
+  }
+  
+  .clear-message {
+    font-size: 1.25rem;
+  }
+}
